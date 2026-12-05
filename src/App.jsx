@@ -1,8 +1,8 @@
-import AwardItem from './components/AwardItem'
+import AwardGroup from './components/AwardGroup'
 import { awards } from './data/awards'
 
 function App() {
-  return <AwardItem award={awards[0]} />
+  return <AwardGroup group="Global Search Awards" awards={awards.slice(0, 2)} />
 }
 
 export default App
