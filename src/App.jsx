@@ -1,8 +1,8 @@
-import AwardGroup from './components/AwardGroup'
+import YearSection from './components/YearSection'
 import { awards } from './data/awards'
 
 function App() {
-  return <AwardGroup group="Global Search Awards" awards={awards.slice(0, 2)} />
+  return <YearSection year={2025} awards={awards.filter((award) => award.year === 2025)} />
 }
 
 export default App
