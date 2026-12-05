@@ -1,8 +1,8 @@
-import YearSection from './components/YearSection'
+import AwardsList from './components/AwardsList'
 import { awards } from './data/awards'
 
 function App() {
-  return <YearSection year={2025} awards={awards.filter((award) => award.year === 2025)} />
+  return <AwardsList awards={awards} />
 }
 
 export default App
