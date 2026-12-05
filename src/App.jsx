@@ -1,5 +1,8 @@
+import AwardItem from './components/AwardItem'
+import { awards } from './data/awards'
+
 function App() {
-  return <h1>Wolfgang Digital Awards</h1>
+  return <AwardItem award={awards[0]} />
 }
 
 export default App
