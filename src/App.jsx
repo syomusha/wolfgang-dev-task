@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import AwardsList from './components/AwardsList'
 import { awards } from './data/awards'
+import SearchBox from './components/SearchBox'
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -26,12 +27,7 @@ function App() {
           </option>
         ))}
       </select>
-      <input
-        type="search"
-        placeholder="Search categories"
-        value={searchTerm}
-        onChange={(event) => setSearchTerm(event.target.value)}
-      />
+      <SearchBox value={searchTerm} onChange={setSearchTerm} />
       <AwardsList awards={filteredAwards} />
     </>
   )
