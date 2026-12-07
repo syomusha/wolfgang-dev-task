@@ -2,7 +2,7 @@
 
 A simplified version of the [Wolfgang Digital awards page](https://www.wolfgangdigital.com/awards/), built with React.
 
-**Live site:** syomushkin.com/wolfgang
+**Live site:** [syomushkin.com/wolfgang](https://syomushkin.com/wolfgang/)
 
 ## How to run
 
