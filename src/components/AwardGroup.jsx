@@ -1,14 +1,43 @@
+import { useState } from 'react'
 import AwardItem from './AwardItem'
+import awardPhoto from '../assets/awards-header.avif'
 
 function AwardGroup({ group, awards }) {
-  // short badge text from the group name, e.g. "Global Search Awards" -> "GSA"
+  const [isHovering, setIsHovering] = useState(false)
+  const [mouse, setMouse] = useState({ x: 0, y: 0 })
+
   const initials = group
     .split(' ')
     .map((word) => word[0])
     .join('')
 
+  const angle = (mouse.x / window.innerWidth - 0.5) * 24
+
+  function handleMouseMove(event) {
+    setMouse({ x: event.clientX, y: event.clientY })
+  }
+
   return (
-    <article className="award-group row g-4 align-items-center mx-0 px-2 px-md-4 py-5 border-bottom">
+    <article
+      className="award-group row g-4 align-items-center mx-0 px-2 px-md-4 py-5 border-bottom"
+      onMouseEnter={(event) => {
+        handleMouseMove(event)
+        setIsHovering(true)
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setIsHovering(false)}
+    >
+      <img
+        className="cursor-photo"
+        src={awardPhoto}
+        alt=""
+        style={{
+          left: mouse.x,
+          top: mouse.y,
+          opacity: isHovering ? 1 : 0,
+          transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+        }}
+      />
       <div className="col-12 col-lg-5 d-flex align-items-center gap-3">
         <div className="award-badge bg-light rounded-4 d-flex align-items-center justify-content-center fw-bold flex-shrink-0">
           {initials}

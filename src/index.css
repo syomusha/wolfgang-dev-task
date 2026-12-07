@@ -1,5 +1,4 @@
-/* bootstrap does the layout and spacing. this file only adds what bootstrap
-   doesn't have: the brand colours, the font, and the award group hover. */
+/* brand colours, font and hover effects (layout is handled by bootstrap) */
 
 :root {
   --brand-green: #073b39;
@@ -22,8 +21,7 @@
   color: var(--brand-lime);
 }
 
-/* header photo: covers the whole header, with a dark layer on top
-   so the white text is easy to read */
+/* header photo, darkened so the text stays readable */
 
 .header-photo {
   position: relative;
@@ -66,4 +64,32 @@
 
 .award-group:hover .award-columns {
   color: var(--brand-lime) !important;
+}
+
+/* photo that follows the mouse */
+
+.cursor-photo {
+  position: fixed;
+  z-index: 10;
+  width: 12rem;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+@media (hover: hover) {
+  .award-group {
+    cursor: none;
+  }
+}
+
+/* touch screens have no hover, so hide the photo there */
+@media (hover: none) {
+  .cursor-photo {
+    display: none;
+  }
 }
