@@ -1,1 +1,69 @@
-/* Global styles: fonts, colours, page background. Filled in during step 7. */
+/* bootstrap does the layout and spacing. this file only adds what bootstrap
+   doesn't have: the brand colours, the font, and the award group hover. */
+
+:root {
+  --brand-green: #073b39;
+  --brand-green-light: #0e5147;
+  --brand-lime: #bef19f;
+
+  --bs-body-font-family: 'Jost', system-ui, sans-serif;
+  --bs-body-color: var(--brand-green);
+}
+
+.bg-brand {
+  background-color: var(--brand-green);
+}
+
+.bg-lime {
+  background-color: var(--brand-lime);
+}
+
+.text-lime {
+  color: var(--brand-lime);
+}
+
+/* header photo: covers the whole header, with a dark layer on top
+   so the white text is easy to read */
+
+.header-photo {
+  position: relative;
+  min-height: 28rem;
+  background-size: cover;
+  background-position: center 30%;
+}
+
+.header-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+}
+
+.header-photo > * {
+  position: relative;
+}
+
+/* award group row */
+
+.award-group {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.award-group:hover {
+  background-color: var(--brand-green);
+  color: #fff;
+}
+
+.award-badge {
+  width: 6rem;
+  height: 4.5rem;
+  transition: background-color 0.3s;
+}
+
+.award-group:hover .award-badge {
+  background-color: var(--brand-green-light) !important;
+}
+
+.award-group:hover .award-columns {
+  color: var(--brand-lime) !important;
+}

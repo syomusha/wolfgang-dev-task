@@ -1,9 +1,9 @@
 import { useState } from 'react'
+import Header from './components/Header'
 import AwardsList from './components/AwardsList'
 import { awards } from './data/awards'
 import SearchBox from './components/SearchBox'
 import GroupFilter from './components/GroupFilter'
-
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -19,8 +19,11 @@ function App() {
 
   return (
     <>
-      <GroupFilter groups={groups} value={selectedGroup} onChange={setSelectedGroup} />
-      <SearchBox value={searchTerm} onChange={setSearchTerm} />
+      <Header />
+      <div className="d-flex flex-wrap gap-3 px-3 px-md-5 py-4">
+        <GroupFilter groups={groups} value={selectedGroup} onChange={setSelectedGroup} />
+        <SearchBox value={searchTerm} onChange={setSearchTerm} />
+      </div>
       <AwardsList awards={filteredAwards} />
     </>
   )
