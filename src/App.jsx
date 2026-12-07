@@ -2,6 +2,8 @@ import { useState } from 'react'
 import AwardsList from './components/AwardsList'
 import { awards } from './data/awards'
 import SearchBox from './components/SearchBox'
+import GroupFilter from './components/GroupFilter'
+
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -17,16 +19,7 @@ function App() {
 
   return (
     <>
-      <select
-        value={selectedGroup}
-        onChange={(event) => setSelectedGroup(event.target.value)}
-      >
-        {groups.map((group) => (
-          <option key={group} value={group}>
-            {group}
-          </option>
-        ))}
-      </select>
+      <GroupFilter groups={groups} value={selectedGroup} onChange={setSelectedGroup} />
       <SearchBox value={searchTerm} onChange={setSearchTerm} />
       <AwardsList awards={filteredAwards} />
     </>
